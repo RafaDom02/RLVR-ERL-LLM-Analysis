@@ -1,6 +1,6 @@
 # RLVR vs ERL: Comparative Study for LLM Training
 
-## 📄 Overview
+## Overview
 
 This project implements a comparative study between **classic RLVR** (Reinforcement Learning with Verifiable Rewards) and **ERL** (Experiential Reinforcement Learning), the novel training paradigm proposed in [Shi et al., 2026](https://arxiv.org/abs/2602.13949).
 
@@ -23,7 +23,7 @@ RLVR:  Task → Attempt → Reward → Policy Update (repeat)
 ERL:   Task → Attempt₁ → Feedback → Reflection → Attempt₂ → Reward → Policy Update + Distillation
 ```
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 RLVR-ERL-LLM-Analysis/
@@ -82,7 +82,7 @@ RLVR-ERL-LLM-Analysis/
     └── tables/
 ```
 
-## 🧪 Experimental Design
+## Experimental Design
 
 ### Environments
 | Environment | Grid Size | Reward | Episodes | Eval Set |
@@ -109,7 +109,7 @@ RLVR-ERL-LLM-Analysis/
 - **Reflection Effectiveness**: Pre-reflection vs post-reflection reward
 - **Convergence Speed**: Steps to reach X% of maximum reward
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Install Dependencies
 ```bash
@@ -140,7 +140,7 @@ python analysis/plot_results.py --results_dir outputs/
 python analysis/generate_report.py
 ```
 
-## 📊 Expected Results (Based on Paper)
+## Expected Results (Based on Paper)
 
 | Task | RLVR | ERL | ERL w/o Mem | ERL w/o Refl |
 |------|------|-----|-------------|--------------|
@@ -149,7 +149,7 @@ python analysis/generate_report.py
 
 > Note: Our experiments use smaller models (1.5B/3B), so absolute numbers will differ. The study focuses on **relative differences** between methods.
 
-## 🔧 Hardware Requirements
+## Hardware Requirements
 
 | Configuration | GPUs | VRAM | Estimated Time |
 |--------------|------|------|----------------|
@@ -157,7 +157,9 @@ python analysis/generate_report.py
 | Recommended (1.5B model) | 2× A100/H100 | 80 GB total | ~6h per method |
 | Full paper setup (7B model) | 8× H100 | 640 GB total | ~24h per method |
 
-## 📚 References
+For this small test, an RTX 3060 Ti was used with minimized hyperparameters.
+
+## References
 
 ```bibtex
 @article{shi2026erl,
