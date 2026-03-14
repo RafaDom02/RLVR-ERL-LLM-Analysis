@@ -7,7 +7,7 @@ This project implements a comparative study between **classic RLVR** (Reinforcem
 ### Key Research Question
 > **Is the experience–reflection–consolidation loop of ERL superior to standard RLVR for training LLM agents in sparse-reward environments?**
 
-## 🔬 What is ERL?
+## What is ERL?
 
 ERL augments standard RLVR with an explicit **experience–reflection–consolidation** loop:
 
