@@ -1,0 +1,14 @@
+# RLVR-specific configuration
+# Standard reinforcement learning with verifiable rewards
+
+_base_: "base_config.yaml"
+
+method: "rlvr"
+
+rollout:
+  num_samples_per_prompt: 10    # Paper uses 10 rollouts per task for RLVR
+
+training:
+  num_iterations: 200
+
+output_dir: "outputs/rlvr"

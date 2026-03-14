@@ -1,0 +1,33 @@
+# ERL-specific configuration
+# Experiential Reinforcement Learning with reflection-consolidation loop
+
+_base_: "base_config.yaml"
+
+method: "erl"
+
+rollout:
+  num_samples_per_prompt: 4     # Paper uses half as many per attempt to equalize compute
+
+erl:
+  reward_threshold: 1.0         # tau: trigger reflection when r < tau
+  enable_memory: true           # Cross-episode reflection memory
+  enable_reflection: true       # Structured self-reflection
+  internalization:
+    enabled: true               # Selective distillation of successful 2nd attempts
+    distill_weight: 1.0         # Weight for distillation loss
+  memory:
+    max_size: 50                # Max stored reflections
+    update_strategy: "overwrite"  # Simple overwrite (paper default)
+
+ablations:
+  no_memory:
+    enable_memory: false
+    enable_reflection: true
+  no_reflection:
+    enable_memory: false
+    enable_reflection: false     # Uses generic retry prompt instead
+
+training:
+  num_iterations: 200
+
+output_dir: "outputs/erl"
